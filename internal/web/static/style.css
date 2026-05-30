@@ -1,0 +1,31 @@
+:root { --accent: #10a37f; --bg: #f7f7f8; --user: #10a37f; --ia: #ffffff; }
+* { box-sizing: border-box; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg); margin: 0; padding: 24px 16px; color: #1f2933;
+}
+main { max-width: 680px; margin: 0 auto; }
+h1 { margin: 0 0 4px; }
+.sub { color: #6b7280; margin: 0 0 18px; }
+
+.chat {
+  height: 60vh; overflow-y: auto; background: #fff; border: 1px solid #e5e7eb;
+  border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px;
+}
+.burbuja {
+  max-width: 80%; padding: 10px 14px; border-radius: 14px; line-height: 1.4;
+  white-space: pre-wrap; word-break: break-word;
+}
+.burbuja.tu { align-self: flex-end; background: var(--user); color: #fff; border-bottom-right-radius: 4px; }
+.burbuja.ia { align-self: flex-start; background: #f1f1f3; color: #1f2933; border-bottom-left-radius: 4px; }
+
+.barra { display: flex; gap: 8px; margin-top: 14px; }
+#msg {
+  flex: 1; padding: 13px 15px; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 15px;
+}
+#msg:focus { outline: none; border-color: var(--accent); }
+button {
+  padding: 13px 22px; background: var(--accent); color: #fff; border: 0;
+  border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer;
+}
+button:hover { background: #0e8e6e; }

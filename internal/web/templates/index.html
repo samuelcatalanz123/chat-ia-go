@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat con IA 🤖</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h1>🤖 Chat con IA</h1>
+    <p class="sub">Una IA que vive en tu computadora. ¡Pregúntale lo que quieras!</p>
+
+    <div id="chat" class="chat"></div>
+
+    <form id="form" class="barra">
+      <input id="msg" type="text" placeholder="Escribe tu pregunta..." autocomplete="off" autofocus>
+      <button type="submit">Enviar</button>
+    </form>
+  </main>
+
+  <script>
+    // Elementos de la página con los que vamos a trabajar.
+    const chat = document.getElementById("chat");
+    const form = document.getElementById("form");
+    const msg = document.getElementById("msg");
+
+    // añadeBurbuja crea un mensaje en el chat (de "Tú" o de la "IA").
+    function añadeBurbuja(quien, texto) {
+      const div = document.createElement("div");
+      div.className = "burbuja " + quien;
+      div.textContent = texto;
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight; // baja al último mensaje
+      return div;
+    }
+
+    // Cuando envías el formulario, mandamos la pregunta a la IA.
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const pregunta = msg.value.trim();
+      if (!pregunta) return;
+
+      añadeBurbuja("tu", pregunta);   // muestra tu mensaje
+      msg.value = "";
+      const burbujaIA = añadeBurbuja("ia", "pensando..."); // mensaje temporal
+
+      try {
+        // Enviamos la pregunta a nuestro servidor Go (que la pasa a la IA).
+        const res = await fetch("/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt: pregunta }),
+        });
+        const data = await res.json();
+        burbujaIA.textContent = data.response || data.error || "(sin respuesta)";
+      } catch (err) {
+        burbujaIA.textContent = "Error de conexión.";
+      }
+      chat.scrollTop = chat.scrollHeight;
+    });
+  </script>
+</body>
+</html>
